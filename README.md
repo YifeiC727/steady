@@ -110,9 +110,72 @@ These numbers come from `npm run eval`, run against 46 of my own saved answers. 
 - The Live Companion does not save audio.
 - The session summary you can download does not include audio or full answers.
 
-## How it is built
+## Architecture
 
-![How Steady is built: the practice app and the Live Companion share one local store of answers](docs/images/steady-architecture.png)
+```mermaid
+flowchart LR
+  subgraph Practice[Practice app · Next.js]
+    COACH[Speech + gaze coaching<br/>in the browser]
+    PAGES[Interview / Practice /<br/>Library / Story Bank pages]
+    API[Session, Library and<br/>Story Bank APIs]
+    GEN[Question generator<br/>built-in bank + your resume]
+    STORY[Story Bank matcher]
+    COACH --> PAGES
+    PAGES <--> API
+    API --> GEN
+    API --> STORY
+  end
+
+  subgraph Data[Local data folder · the companion only reads it]
+    SESS[(Sessions)]
+    BEST[(Best answers)]
+    STORIES[(Stories)]
+  end
+
+  subgraph Companion[Live Companion · Next.js · mock interviews]
+    CAP[Shared audio capture]
+    RTS[Realtime session<br/>WebRTC]
+    QEND[Question-end detector]
+    INDEX[Answer index<br/>keywords + themes, no AI model]
+    PANEL[Top 3 saved answers]
+    CAP --> RTS
+    RTS --> QEND
+    QEND --> INDEX
+    INDEX --> PANEL
+  end
+
+  subgraph OpenAI[OpenAI · optional]
+    RESP[Responses API<br/>questions + feedback]
+    RT[Realtime transcription]
+  end
+
+  API <--> SESS
+  API <--> BEST
+  STORY <--> STORIES
+  SESS --> INDEX
+  BEST --> INDEX
+  GEN -.-> RESP
+  RTS <-.-> RT
+
+  classDef app fill:#e4f1ea,stroke:#1f5c4a,color:#123a2d
+  classDef key fill:#1f5c4a,stroke:#123a2d,color:#ffffff,font-weight:bold
+  classDef data fill:#fdf1e3,stroke:#c07a35,color:#4a2c0c
+  classDef comp fill:#e3ecff,stroke:#2f5bd3,color:#14204a
+  classDef ext fill:#f4f4f4,stroke:#9a9a9a,color:#555555,stroke-dasharray:4 3
+
+  class PAGES,COACH,API,GEN app
+  class STORY,INDEX key
+  class SESS,BEST,STORIES data
+  class CAP,RTS,QEND,PANEL comp
+  class RESP,RT ext
+
+  style Practice fill:#f3faf6,stroke:#1f5c4a,color:#1f5c4a
+  style Data fill:#fffaf3,stroke:#c07a35,color:#c07a35
+  style Companion fill:#f5f8ff,stroke:#2f5bd3,color:#2f5bd3
+  style OpenAI fill:#fafafa,stroke:#9a9a9a,color:#777777
+```
+
+The two dark green boxes are the core of the product. The **Story Bank matcher** sorts your answers under your stories. The **answer index** finds your saved answers during a mock interview. Both apps share one local data folder, and the Live Companion only reads it. Dashed boxes are optional OpenAI services.
 
 Both apps are written in TypeScript with Next.js. Answer search does not use an AI model. It compares words and topics, so it is fast and gives the same result every time.
 
