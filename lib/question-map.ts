@@ -13,7 +13,7 @@ export const QUESTION_MOTHERS: QuestionMother[] = [
     id: "motivation",
     title: "Motivation & career narrative",
     corePrompt: "Why this path, role, and company?",
-    description: "Use one coherent through-line; change the evidence depending on whether the question asks about your past, the PM role, or Microsoft.",
+    description: "Use one coherent through-line; change the evidence depending on whether the question asks about your past, the PM role, or the company.",
     questionIds: ["msft-reported-1", "msft-reported-3", "msft-reported-5", "msft-reported-14", "msft-reported-15", "competency-12", "competency-39"],
   },
   {

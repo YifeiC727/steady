@@ -3,7 +3,7 @@ import { getBehavioralQuestionBank } from "@/lib/interviewer";
 import { clearBestAnswerSelection, deleteSession, getSession, saveSession, setBestAnswerSelection } from "@/lib/store";
 import type { InterviewConfig, Session } from "@/lib/types";
 
-const manualConfig: InterviewConfig = { role: "Product Manager Intern", company: "Microsoft", resume: "", jobDescription: "", language: "English", promptMode: "none", duration: 5, saveRecording: false, showGazeDot: false, track: "behavioral", caseType: "mixed", coachingMode: "silent", shareScreen: false, voiceConversation: false };
+const manualConfig: InterviewConfig = { role: "Product Manager", company: "", resume: "", jobDescription: "", language: "English", promptMode: "none", duration: 5, saveRecording: false, showGazeDot: false, track: "behavioral", caseType: "mixed", coachingMode: "silent", shareScreen: false, voiceConversation: false };
 
 export async function POST(request: Request) {
   const body = await request.json() as { questionId?: string; question?: string; transcript?: string };

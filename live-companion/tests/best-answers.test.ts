@@ -18,7 +18,7 @@ describe("getResolvedBestAnswers", () => {
       questionId: "msft-reported-6",
       canonicalQuestion: "Describe a conflict you managed and what you personally did.",
       attemptedQuestion: "Tell me about a conflict on your team.",
-      category: "Microsoft reported",
+      category: "Candidate reported",
       source: "candidate-reported",
       motherId: "conflict",
       twist: "Alignment under tension",

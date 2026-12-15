@@ -1,464 +1,738 @@
 [
   {
+    "id": "bcg-platinion-1",
+    "primaryCategory": "Why company",
+    "secondaryCategory": "BCG Platinion motivation",
+    "prompt": "Tell me about yourself and why BCG Platinion's AI Tech Architect internship is the right next step for you.",
+    "category": "BCG Platinion motivation",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-2",
+    "primaryCategory": "Why company",
+    "secondaryCategory": "Role motivation",
+    "prompt": "Why are you interested in the AI Tech Architect role?",
+    "category": "Role motivation",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-3",
+    "primaryCategory": "Why company",
+    "secondaryCategory": "Career narrative",
+    "prompt": "Why do you want to work in technology architecture and transformation consulting at this point in your career?",
+    "category": "Career narrative",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-4",
+    "primaryCategory": "Why company",
+    "secondaryCategory": "Career narrative",
+    "prompt": "What does enterprise AI transformation mean to you, beyond building a successful model or prototype?",
+    "category": "Career narrative",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-5",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Project · Model evaluation",
+    "prompt": "Walk me through an evaluation system or metric framework you built. How did its results influence model or business decisions?",
+    "category": "Project · Model evaluation",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-6",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Project · AI business integration",
+    "prompt": "Describe an AI product or agent you designed. What was the end-to-end architecture, and how did you move from an AI capability to an adopted business workflow?",
+    "category": "Project · AI business integration",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-7",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Project · Cross-functional innovation",
+    "prompt": "Tell me about an AI product concept that required collaboration with another product or hardware team. How did you define the PRD, resolve ownership, and move toward implementation?",
+    "category": "Project · Cross-functional innovation",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-8",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Project · Digital transformation",
+    "prompt": "Walk me through the current-state and target-state workflow for an AI transformation you worked on. What changed for users, systems, and operations?",
+    "category": "Project · Digital transformation",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-9",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Project · Architecture trade-offs",
+    "prompt": "For a system you helped design, why did you choose its key components and design? What alternatives did you reject?",
+    "category": "Project · Architecture trade-offs",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-10",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Project · Growth & commercialization",
+    "prompt": "How did you connect traffic acquisition, user behavior, and conversion for a product you worked on? Which intervention created the strongest evidence of business value?",
+    "category": "Project · Growth & commercialization",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-11",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Project · Data architecture",
+    "prompt": "Draw the end-to-end architecture of a data pipeline you built, from raw ingestion to analytics-ready tables.",
+    "category": "Project · Data architecture",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-12",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Project · Data architecture",
+    "prompt": "Why did you choose your storage, ETL, and data-modeling approach? What simpler alternatives did you consider?",
+    "category": "Project · Data architecture",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-13",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Cross-functional technical collaboration",
+    "prompt": "Tell me about a time product, engineering, and a business partner wanted different things from an AI initiative. How did you drive a decision?",
+    "category": "Cross-functional technical collaboration",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-14",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Challenge & collaboration",
+    "prompt": "Tell me about the most difficult team or collaboration challenge you faced on a technical project. What did you personally do, and what changed?",
+    "category": "Challenge & collaboration",
+    "source": "structured-bank"
+  },
+  {
+    "id": "bcg-platinion-15",
+    "primaryCategory": "Why company",
+    "secondaryCategory": "BCG Platinion motivation",
+    "prompt": "Why BCG Platinion?",
+    "category": "BCG Platinion motivation",
+    "source": "structured-bank"
+  },
+  {
     "id": "msft-reported-1",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "Which previous internship was your favorite, and why?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-2",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "What makes a product good?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-3",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "What makes someone an effective product manager?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-4",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "Discuss an app you especially like, including a weakness and an improvement.",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-5",
-    "category": "Microsoft reported",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Experience & technical depth",
+    "category": "Resume deep dive",
     "prompt": "Walk me through your resume and explain the decisions connecting each step.",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-6",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "Describe a conflict you managed and what you personally did.",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-7",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "What is one genuine strength and one weakness you are working on?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-8",
-    "category": "Microsoft reported",
-    "prompt": "What is your favorite Microsoft product, and how would you improve it?",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
+    "prompt": "What is your favorite product from the company you are interviewing with, and how would you improve it?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-9",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "Tell me about a time you demonstrated leadership while working as part of a team.",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-10",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "Choose a project from your resume. What would you improve if you rebuilt it today?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-11",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "How would you make one of your past projects useful to more customers?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-12",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "For one project, how did you trade off user-interface quality against functionality?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-13",
-    "category": "Microsoft reported",
-    "prompt": "What recurring problem have you experienced with a Microsoft product you use?",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
+    "prompt": "What recurring problem have you had with a product from this company?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-14",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "Tell me about your background and why it led you toward product management.",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-15",
-    "category": "Microsoft reported",
-    "prompt": "Why Microsoft, and why this product-management role now?",
+    "primaryCategory": "Why company",
+    "secondaryCategory": "Company & role motivation",
+    "category": "Why company",
+    "prompt": "Why this company, and why this product-management role now?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-16",
-    "category": "Microsoft reported",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Experience & technical depth",
+    "category": "Resume deep dive",
     "prompt": "Walk me through the most technical project on your resume.",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-17",
-    "category": "Microsoft reported",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Experience & technical depth",
+    "category": "Resume deep dive",
     "prompt": "Which programming languages and frameworks have you actually used, and what did you personally build with them?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-18",
-    "category": "Microsoft reported",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Experience & technical depth",
+    "category": "Resume deep dive",
     "prompt": "Which APIs have you worked with, and what product capability did each API enable?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-19",
-    "category": "Microsoft reported",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Experience & technical depth",
+    "category": "Resume deep dive",
     "prompt": "Describe the engineers, data scientists, researchers, or designers you worked with and how responsibilities were divided.",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-20",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "How do you keep up with product and technology trends?",
     "source": "candidate-reported"
   },
   {
     "id": "msft-reported-21",
-    "category": "Microsoft reported",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "Candidate-reported behavioral",
+    "category": "Candidate reported",
     "prompt": "Tell me about your cross-functional and go-to-market experience.",
     "source": "candidate-reported"
   },
   {
     "id": "competency-1",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "leadership without formal authority",
     "category": "leadership without formal authority",
-    "prompt": "Tell me about a project where the candidate personally created alignment or momentum.",
+    "prompt": "Tell me about a project where you personally created alignment or momentum.",
     "source": "structured-bank"
   },
   {
     "id": "competency-2",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "stakeholder conflict and influence",
     "category": "stakeholder conflict and influence",
     "prompt": "Tell me about a concrete disagreement, trade-off, or competing priority.",
     "source": "structured-bank"
   },
   {
     "id": "competency-3",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "failure, learning, and growth mindset",
     "category": "failure, learning, and growth mindset",
-    "prompt": "Tell me about an approach that did not work and what the candidate changed.",
+    "prompt": "Tell me about an approach that did not work and what you changed.",
     "source": "structured-bank"
   },
   {
     "id": "competency-4",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "prioritization under constraints",
     "category": "prioritization under constraints",
     "prompt": "Tell me about a decision involving limited time, engineering capacity, data, or scope.",
     "source": "structured-bank"
   },
   {
     "id": "competency-5",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "customer focus and product judgment",
     "category": "customer focus and product judgment",
-    "prompt": "Tell me about how the candidate identified a real user need and translated it into a decision.",
+    "prompt": "Tell me about how you identified a real user need and turned it into a decision.",
     "source": "structured-bank"
   },
   {
     "id": "competency-6",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "data-driven decision making",
     "category": "data-driven decision making",
-    "prompt": "Tell me about a time analysis or experimentation changed the candidate's recommendation.",
+    "prompt": "Tell me about a time analysis or an experiment changed your recommendation.",
     "source": "structured-bank"
   },
   {
     "id": "competency-7",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "ambiguity and initiative",
     "category": "ambiguity and initiative",
     "prompt": "Tell me about a situation with unclear ownership, requirements, or path forward.",
     "source": "structured-bank"
   },
   {
     "id": "competency-8",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "cross-functional technical collaboration",
     "category": "cross-functional technical collaboration",
     "prompt": "Tell me about working with engineering, research, design, operations, or business partners.",
     "source": "structured-bank"
   },
   {
     "id": "competency-9",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "communication and persuasion",
     "category": "communication and persuasion",
     "prompt": "Explaining a complex recommendation to a skeptical or non-technical audience.",
     "source": "structured-bank"
   },
   {
     "id": "competency-10",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "execution in a fast-paced environment",
     "category": "execution in a fast-paced environment",
     "prompt": "Tell me about handling changing priorities, deadlines, or multiple workstreams.",
     "source": "structured-bank"
   },
   {
     "id": "competency-11",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "receiving or giving difficult feedback",
     "category": "receiving or giving difficult feedback",
     "prompt": "Tell me about a moment when feedback materially changed the work or relationship.",
     "source": "structured-bank"
   },
   {
     "id": "competency-12",
+    "primaryCategory": "Why company",
+    "secondaryCategory": "Career & role motivation",
     "category": "motivation and role fit",
-    "prompt": "Tell me about why the candidate's trajectory and interests make this role the right next step.",
+    "prompt": "Tell me about why your path and interests make this role the right next step.",
     "source": "structured-bank"
   },
   {
     "id": "competency-13",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "innovation and creative problem solving",
     "category": "innovation and creative problem solving",
-    "prompt": "Tell me about an unconventional approach the candidate introduced and why it was better than the obvious solution.",
+    "prompt": "Tell me about an unconventional approach you introduced and why it was better than the obvious solution.",
     "source": "structured-bank"
   },
   {
     "id": "competency-14",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "zero-to-one product thinking",
     "category": "zero-to-one product thinking",
-    "prompt": "Tell me about how the candidate discovered, scoped, or built something that had no established playbook.",
+    "prompt": "Tell me about how you scoped or built something that had no established playbook.",
     "source": "structured-bank"
   },
   {
     "id": "competency-15",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "process innovation",
     "category": "process innovation",
-    "prompt": "Tell me about a workflow the candidate redesigned, automated, or made meaningfully more reliable.",
+    "prompt": "Tell me about a workflow you redesigned or made much more reliable.",
     "source": "structured-bank"
   },
   {
     "id": "competency-16",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "calculated risk taking",
     "category": "calculated risk taking",
     "prompt": "Tell me about a decision to try an uncertain approach and how the downside was managed.",
     "source": "structured-bank"
   },
   {
     "id": "competency-17",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "disagreeing and committing",
     "category": "disagreeing and committing",
-    "prompt": "Tell me about a time the candidate challenged a decision, then supported the final direction.",
+    "prompt": "Tell me about a time you challenged a decision, then supported the final direction.",
     "source": "structured-bank"
   },
   {
     "id": "competency-18",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "recovering a delayed project",
     "category": "recovering a delayed project",
-    "prompt": "Tell me about how the candidate diagnosed slippage, reset scope, and rebuilt confidence.",
+    "prompt": "Tell me about a project that was slipping and how you got it back on track.",
     "source": "structured-bank"
   },
   {
     "id": "competency-19",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "quality versus speed",
     "category": "quality versus speed",
     "prompt": "Tell me about a real decision between shipping quickly and improving reliability or completeness.",
     "source": "structured-bank"
   },
   {
     "id": "competency-20",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "ethical judgment",
     "category": "ethical judgment",
-    "prompt": "Tell me about a product, data, privacy, or user-safety concern the candidate had to surface.",
+    "prompt": "Tell me about a product or user-safety concern you had to raise.",
     "source": "structured-bank"
   },
   {
     "id": "competency-21",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "inclusive collaboration",
     "category": "inclusive collaboration",
-    "prompt": "Tell me about how the candidate made sure quieter, remote, or differently specialized teammates influenced a decision.",
+    "prompt": "Tell me about how you made sure quieter or remote teammates had a say in a decision.",
     "source": "structured-bank"
   },
   {
     "id": "competency-22",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "learning a new technical domain",
     "category": "learning a new technical domain",
-    "prompt": "Tell me about how the candidate became credible quickly enough to make a product decision.",
+    "prompt": "Tell me about how you earned credibility quickly enough to make a product decision.",
     "source": "structured-bank"
   },
   {
     "id": "competency-23",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "situational onboarding",
     "category": "situational onboarding",
-    "prompt": "Imagine joining an unfamiliar team; ask what the candidate would do in the first weeks and why.",
+    "prompt": "Imagine you join an unfamiliar team. What would you do in your first weeks, and why?",
     "source": "structured-bank"
   },
   {
     "id": "competency-24",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "situational engineering pushback",
     "category": "situational engineering pushback",
     "prompt": "Imagine engineering says a promised feature is infeasible shortly before launch.",
     "source": "structured-bank"
   },
   {
     "id": "competency-25",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "situational executive disagreement",
     "category": "situational executive disagreement",
     "prompt": "Imagine a senior leader requests a direction that conflicts with user evidence.",
     "source": "structured-bank"
   },
   {
     "id": "competency-26",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "situational data conflict",
     "category": "situational data conflict",
     "prompt": "Imagine qualitative feedback and quantitative data point in opposite directions.",
     "source": "structured-bank"
   },
   {
     "id": "competency-27",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "situational teammate underperformance",
     "category": "situational teammate underperformance",
     "prompt": "Imagine a critical collaborator repeatedly misses commitments.",
     "source": "structured-bank"
   },
   {
     "id": "competency-28",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "situational ambiguous ownership",
     "category": "situational ambiguous ownership",
     "prompt": "Imagine an important problem sits between teams and nobody owns it.",
     "source": "structured-bank"
   },
   {
     "id": "competency-29",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "explaining technical complexity",
     "category": "explaining technical complexity",
-    "prompt": "Explain one technical concept from the resume to a non-technical stakeholder without losing the decision-relevant detail.",
+    "prompt": "Explain one technical concept from your resume to a non-technical stakeholder without losing the decision-relevant detail.",
     "source": "structured-bank"
   },
   {
     "id": "competency-30",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "working deeply with data",
     "category": "working deeply with data",
-    "prompt": "Walk through one dataset, its quality problems, the analysis, and how the result changed a decision.",
+    "prompt": "Tell me about a time you conducted an in-depth analysis and made sure the team focused on the right users, outcome, or decision.",
     "source": "structured-bank"
   },
   {
     "id": "competency-31",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "experiment judgment",
     "category": "experiment judgment",
-    "prompt": "Tell me about a time the candidate designed, interpreted, or challenged an experiment.",
+    "prompt": "Tell me about a time you designed or challenged an experiment.",
     "source": "structured-bank"
   },
   {
     "id": "competency-32",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "metric definition",
     "category": "metric definition",
     "prompt": "Choose one resume metric and explain precisely how it was calculated, validated, and connected to impact.",
     "source": "structured-bank"
   },
   {
     "id": "competency-33",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "favorite product judgment",
     "category": "favorite product judgment",
     "prompt": "Tell me about a favorite product, what user need it solves unusually well, one weakness, and one prioritized improvement.",
     "source": "structured-bank"
   },
   {
     "id": "competency-34",
-    "category": "favorite Microsoft product",
-    "prompt": "Tell me about a Microsoft product the candidate knows well, its differentiated value, a pain point, and a defensible improvement.",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "favorite product from the company",
+    "category": "favorite product from the company",
+    "prompt": "Tell me about a product from the company you are interviewing with that you know well, what makes it different, one pain point, and how you would improve it.",
     "source": "structured-bank"
   },
   {
     "id": "competency-35",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "product taste",
     "category": "product taste",
-    "prompt": "Tell me about a product design the candidate dislikes and the underlying product principle it violates.",
+    "prompt": "Tell me about a product design you dislike and the product principle it breaks.",
     "source": "structured-bank"
   },
   {
     "id": "competency-36",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "technology trend judgment",
     "category": "technology trend judgment",
-    "prompt": "Tell me about how the candidate keeps up with technology trends and separates durable shifts from hype.",
+    "prompt": "Tell me about how you keep up with technology trends and tell lasting shifts from hype.",
     "source": "structured-bank"
   },
   {
     "id": "competency-37",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "go-to-market thinking",
     "category": "go-to-market thinking",
-    "prompt": "Tell me about how the candidate would connect product scope, target users, adoption, and launch learning.",
+    "prompt": "Tell me about how you would plan the launch of a product, from target users to what you would learn.",
     "source": "structured-bank"
   },
   {
     "id": "competency-38",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "strength and self-awareness",
     "category": "strength and self-awareness",
-    "prompt": "Tell me about a strength with evidence and a weakness the candidate is actively changing.",
+    "prompt": "Tell me about a strength you can back up with evidence and a weakness you are working on.",
     "source": "structured-bank"
   },
   {
     "id": "competency-39",
+    "primaryCategory": "Why company",
+    "secondaryCategory": "Career & role motivation",
     "category": "career choice",
     "prompt": "Tell me about why product management rather than a purely technical, analytics, research, or strategy role.",
     "source": "structured-bank"
   },
   {
     "id": "competency-40",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "going beyond assigned responsibilities",
     "category": "going beyond assigned responsibilities",
     "prompt": "Tell me about a time you deliberately took on valuable work outside your formal scope without neglecting your core responsibilities.",
     "source": "structured-bank"
   },
   {
     "id": "competency-41",
+    "primaryCategory": "Behavioral",
+    "secondaryCategory": "using AI effectively and responsibly at work",
     "category": "using AI effectively and responsibly at work",
     "prompt": "Tell me about how you used AI to improve a real workflow, what remained under human judgment, and how you verified the output.",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-1",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose the strongest metric on the resume. Ask for its numerator, denominator, data source, baseline, and causal caveat.",
+    "prompt": "Choose the strongest metric on your resume. How was it calculated, what was the baseline, and what could make it misleading?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-2",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose a technically impressive bullet. Ask what the candidate personally implemented versus what the team already had.",
+    "prompt": "Choose the most technical bullet on your resume. What did you build yourself, and what did the team already have?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-3",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose a model or algorithm. Ask why that approach beat the simplest reasonable baseline and what failed first.",
+    "prompt": "Choose a model or algorithm you used. Why was it better than the simplest option, and what did you try first that failed?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-4",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose a data pipeline. Ask where data quality could silently fail and how the candidate detected it.",
+    "prompt": "Choose a data pipeline you worked on. Where could bad data slip through unnoticed, and how did you catch it?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-5",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose an experiment. Ask about randomization, sample size, guardrails, and what result would have changed the decision.",
+    "prompt": "Choose an experiment you ran. How did you set it up, and what result would have changed your decision?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-6",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose an impact claim. Ask how the candidate knows the work caused the outcome rather than merely correlating with it.",
+    "prompt": "Choose an impact claim on your resume. How do you know your work caused that result?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-7",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose a project with many tools listed. Ask which tool was essential, which was replaceable, and why.",
+    "prompt": "Choose a project where you list many tools. Which tool was essential, and which could you have replaced?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-8",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose a collaboration claim. Ask for the exact disagreement, the candidate's recommendation, and what was ultimately rejected.",
+    "prompt": "Choose a project where you worked closely with others. What exactly did you disagree about, what did you recommend, and what was rejected?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-9",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose a research project. Ask the candidate to explain its core technical idea to a business leader in sixty seconds.",
+    "prompt": "Choose a research project. Explain its core technical idea to a business leader in sixty seconds.",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-10",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose a shipped product. Ask what the candidate would remove if engineering capacity were cut in half.",
+    "prompt": "Choose a product you shipped. What would you remove if engineering capacity were cut in half?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-11",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose a result that improved. Ask what countermetric might have worsened and whether it was monitored.",
+    "prompt": "Choose a result you improved. What else might have gotten worse, and did you track it?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-12",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "Choose a project. Ask which assumption is most likely wrong and how the candidate would test it next week.",
+    "prompt": "Choose a project. Which assumption is most likely wrong, and how would you test it next week?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-13",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "which resume bullet the candidate would be least comfortable defending to the engineer who built the system.",
+    "prompt": "Which resume bullet would you be least comfortable defending to the engineer who built the system?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-14",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "for one decision where the candidate's recommendation was overruled and what happened afterward.",
+    "prompt": "Tell me about a decision where your recommendation was overruled. What happened afterward?",
     "source": "structured-bank"
   },
   {
     "id": "cv-deep-dive-15",
+    "primaryCategory": "Resume deep dive",
+    "secondaryCategory": "Evidence & ownership",
     "category": "CV deep dive",
-    "prompt": "the candidate to draw the end-to-end data or request flow behind one product claim, then identify its weakest dependency.",
+    "prompt": "Walk me through the end-to-end data flow behind one product claim on your resume. Where is it weakest?",
     "source": "structured-bank"
   }
 ]

@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, GripVertical, Maximize2, Mic, RefreshCw, RotateCcw, Search, X } from "lucide-react";
+import { ArrowLeft, Check, GripVertical, Maximize2, Mic, Pencil, Plus, RefreshCw, RotateCcw, Search, Trash2, X } from "lucide-react";
 
 type CompetencyLink = { competency: string; question: string; questionId: string; answer?: string; score?: number | null };
-type Story = { id: string; title: string; organization: string; summary: string; facts: string[]; attemptCount: number; competencyLinks: CompetencyLink[] };
+type Story = { id: string; title: string; organization: string; summary: string; facts: string[]; keywords: string[]; example?: boolean; attemptCount: number; competencyLinks: CompetencyLink[] };
+type StoryDraft = { id?: string; title: string; organization: string; summary: string; facts: string; keywords: string };
+
+const EMPTY_DRAFT: StoryDraft = { title: "", organization: "", summary: "", facts: "", keywords: "" };
+const toDraft = (story: Story): StoryDraft => ({ id: story.example ? undefined : story.id, title: story.title, organization: story.organization, summary: story.summary, facts: story.facts.join("\n"), keywords: story.keywords.join(", ") });
 type MotivationItem = CompetencyLink & { id: string; label: string };
 type Selection = { key: string; title: string; organization: string; family: string; facts: string[]; link: CompetencyLink };
 
@@ -17,7 +21,7 @@ function familyFor(competency: string) {
   if (/conflict|disagree|influence|trade-off/.test(value)) return "Conflict";
   if (/failure|feedback|growth mindset|self-awareness/.test(value)) return "Failure";
   if (/prioriti|quality versus speed|product trade|calculated risk/.test(value)) return "Prioritization";
-  if (/customer|product judgment|favorite product|microsoft product/.test(value)) return "Customer";
+  if (/customer|product judgment|favorite product|microsoft product|product from the company/.test(value)) return "Customer";
   if (/data|metric|experiment/.test(value)) return "Data";
   if (/ambigu|initiative|zero-to-one/.test(value)) return "Ambiguity";
   if (/collaboration|cross-functional/.test(value)) return "Collaboration";
@@ -42,6 +46,9 @@ export default function StoryBank() {
   const [error, setError] = useState("");
   const [loadKey, setLoadKey] = useState(0);
   const [selection, setSelection] = useState<Selection | null>(null);
+  const [draft, setDraft] = useState<StoryDraft | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [popoverPosition, setPopoverPosition] = useState<{ left: number; top: number } | null>(null);
   const [popoverSize, setPopoverSize] = useState<{ width: number; height: number } | null>(null);
@@ -137,15 +144,52 @@ export default function StoryBank() {
     event.preventDefault();
   };
 
+  const onlyExamples = stories.length > 0 && stories.every((story) => story.example);
+  const openDraft = (next: StoryDraft) => { setSaveError(""); setSelection(null); setDraft(next); };
+  const saveDraft = async () => {
+    if (!draft) return;
+    if (!draft.title.trim()) { setSaveError("Give the story a title."); return; }
+    setSaving(true); setSaveError("");
+    try {
+      const response = await fetch("/api/story-bank", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: draft.id, title: draft.title, organization: draft.organization, summary: draft.summary, facts: draft.facts.split("\n"), keywords: draft.keywords.split(/[,\n]/) }) });
+      if (!response.ok) throw new Error((await response.json().catch(() => ({}))).error || "Could not save the story.");
+      setDraft(null); setLoadKey((value) => value + 1);
+    } catch (reason) { setSaveError(reason instanceof Error ? reason.message : "Could not save the story."); }
+    finally { setSaving(false); }
+  };
+  const deleteDraft = async () => {
+    if (!draft?.id || !window.confirm(`Delete "${draft.title}"? Your practiced answers are kept.`)) return;
+    setSaving(true);
+    try {
+      const response = await fetch(`/api/story-bank?id=${encodeURIComponent(draft.id)}`, { method: "DELETE" });
+      if (!response.ok) throw new Error("Could not delete the story.");
+      setDraft(null); setLoadKey((value) => value + 1);
+    } catch (reason) { setSaveError(reason instanceof Error ? reason.message : "Could not delete the story."); }
+    finally { setSaving(false); }
+  };
+
   return <main className="libraryPage storyCheatPage">
     <nav><a href="/"><ArrowLeft size={17}/> Interview room</a><div className="brand"><span className="brandMark">S</span> Steady</div><a href="/library">Question library</a></nav>
-    <section className="cheatTools"><label><Search size={16}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search story, company, metric, or BQ…"/></label><select value={company} onChange={(event) => setCompany(event.target.value)}><option value="all">All experience sources</option>{companies.map((name) => <option key={name}>{name}</option>)}</select><button className="resetStoryOrder" onClick={resetOrder}><RotateCcw size={14}/> Default order</button></section>
+    <section className="cheatTools"><label><Search size={16}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search story, company, metric, or BQ…"/></label><select value={company} onChange={(event) => setCompany(event.target.value)}><option value="all">All experience sources</option>{companies.map((name) => <option key={name}>{name}</option>)}</select><button className="resetStoryOrder" onClick={resetOrder}><RotateCcw size={14}/> Default order</button><button className="addStory" onClick={() => openDraft(EMPTY_DRAFT)}><Plus size={15}/> Add story</button></section>
+    {!loading && !error && (onlyExamples || !stories.length) && <section className="storyIntro"><b>{stories.length ? "These two stories are examples." : "Your Story Bank is empty."}</b><p>Add the experiences you plan to talk about in interviews. Steady then sorts every behavioral answer you practice under the story it uses. {stories.length ? "The examples disappear once you add your own story." : ""}</p><button onClick={() => openDraft(EMPTY_DRAFT)}><Plus size={15}/> Add your first story</button></section>}
     {loading ? <p className="libraryEmpty">Building your story bank…</p> : error ? <section className="storyLoadError"><b>Story Bank couldn’t load.</b><p>{error}</p><button onClick={() => setLoadKey((value) => value + 1)}><RefreshCw size={15}/> Try again</button></section> : <>
       {visibleMotivations.length > 0 && <section className="motivationStrip" aria-label="Motivation and personal narrative answers"><div className="motivationRow">{visibleMotivations.map((item, index) => { const selected = selection?.key === `motivation-${item.id}`; return <button key={item.id} className={selected ? "selected" : ""} onClick={(event) => { event.stopPropagation(); setSelection({ key: `motivation-${item.id}`, title: item.label, organization: "Personal narrative", family: "Motivation", facts: [], link: item }); }}><small>{String(index + 1).padStart(2, "0")}</small><b>{item.label}</b><span>{item.score ? `${item.score}/5 · Best answer saved` : item.answer ? "Best answer saved" : "Not practiced yet"}</span></button>; })}</div></section>}
-      <section className="coverageMatrix"><div className="matrixScroll"><table><thead><tr><th className="storyColumn">Core story</th>{BQ_FAMILIES.map((family) => <th key={family}><span>{family}</span></th>)}</tr></thead><tbody>{visible.map((story) => <tr key={story.id} draggable onDragStart={() => setDraggedId(story.id)} onDragOver={(event) => event.preventDefault()} onDrop={() => moveBefore(story.id)}><th className="storyColumn"><GripVertical className="storyDrag" size={16}/><span>{story.organization}</span><b>{story.title}</b><small>{story.facts[0]}</small></th>{BQ_FAMILIES.map((family) => { const link = primaryLinkFor(story, family); const covered = Boolean(link); const selected = selection?.key === `${story.id}-${family}`; return <td key={family}><button className={`${covered ? "covered" : ""} ${selected ? "selected" : ""}`} disabled={!link} onClick={(event) => { event.stopPropagation(); if (link) setSelection({ key: `${story.id}-${family}`, title: story.title, organization: story.organization, family, facts: story.facts, link }); }} aria-label={covered ? `${story.title}: open ${family} answer` : `${story.title}: no ${family} answer`}><Check size={14}/></button></td>; })}</tr>)}</tbody></table></div></section>
+      <section className="coverageMatrix"><div className="matrixScroll"><table><thead><tr><th className="storyColumn">Core story</th>{BQ_FAMILIES.map((family) => <th key={family}><span>{family}</span></th>)}</tr></thead><tbody>{visible.map((story) => <tr key={story.id} draggable onDragStart={() => setDraggedId(story.id)} onDragOver={(event) => event.preventDefault()} onDrop={() => moveBefore(story.id)}><th className="storyColumn"><GripVertical className="storyDrag" size={16}/><button className="editStory" onClick={() => openDraft(toDraft(story))} aria-label={`Edit ${story.title}`} title="Edit story"><Pencil size={13}/></button><span>{story.organization}{story.example ? " · example" : ""}</span><b>{story.title}</b><small>{story.facts[0]}</small></th>{BQ_FAMILIES.map((family) => { const link = primaryLinkFor(story, family); const covered = Boolean(link); const selected = selection?.key === `${story.id}-${family}`; return <td key={family}><button className={`${covered ? "covered" : ""} ${selected ? "selected" : ""}`} disabled={!link} onClick={(event) => { event.stopPropagation(); if (link) setSelection({ key: `${story.id}-${family}`, title: story.title, organization: story.organization, family, facts: story.facts, link }); }} aria-label={covered ? `${story.title}: open ${family} answer` : `${story.title}: no ${family} answer`}><Check size={14}/></button></td>; })}</tr>)}</tbody></table></div></section>
     </>}
     {!loading && !error && !visible.length && <p className="libraryEmpty">No matching stories.</p>}
     <div className="storyScrollSpace" aria-hidden="true"/>
+    {draft && <div className="storyEditorBackdrop" onPointerDown={(event) => { if (event.target === event.currentTarget && !saving) setDraft(null); }}>
+      <form className="storyEditor" onSubmit={(event) => { event.preventDefault(); void saveDraft(); }} aria-label={draft.id ? "Edit story" : "Add story"}>
+        <header><h2>{draft.id ? "Edit story" : "Add a story"}</h2><button type="button" className="popoverClose" onClick={() => setDraft(null)} aria-label="Close"><X size={20}/></button></header>
+        <label>Title<input autoFocus value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} placeholder="Launched a self-serve onboarding flow"/></label>
+        <label>Company or project<input value={draft.organization} onChange={(event) => setDraft({ ...draft, organization: event.target.value })} placeholder="Acme, summer internship"/></label>
+        <label>Summary<textarea rows={3} value={draft.summary} onChange={(event) => setDraft({ ...draft, summary: event.target.value })} placeholder="Two or three sentences on what happened and what you did."/></label>
+        <label>Key facts <small>One per line. Numbers and results are most useful.</small><textarea rows={4} value={draft.facts} onChange={(event) => setDraft({ ...draft, facts: event.target.value })} placeholder={"Cut setup time from 3 days to 1 hour\nAligned sales and engineering on scope"}/></label>
+        <label>Keywords <small>Words you say when you tell this story, separated by commas. Steady uses them to sort your answers.</small><input value={draft.keywords} onChange={(event) => setDraft({ ...draft, keywords: event.target.value })} placeholder="onboarding, self-serve, setup time"/></label>
+        {saveError && <p className="storyEditorError">{saveError}</p>}
+        <footer>{draft.id && <button type="button" className="deleteStory" onClick={() => void deleteDraft()} disabled={saving}><Trash2 size={14}/> Delete</button>}<button type="submit" className="saveStory" disabled={saving}><Check size={15}/> {saving ? "Saving…" : "Save story"}</button></footer>
+      </form>
+    </div>}
     {selection && <section className="storyAnswerPopover storyAnswerSplit" ref={popoverRef} style={{ ...(popoverPosition ? { left: popoverPosition.left, top: popoverPosition.top, transform: "none" } : {}), ...(popoverSize ? { width: popoverSize.width, height: popoverSize.height } : {}) }} aria-label={`${selection.title} ${selection.family} answer`}>
       <aside className="popoverContext" title="Drag to move · Double-click to reset" onPointerDown={(event) => { if ((event.target as HTMLElement).closest("button") || !popoverRef.current) return; const rect = popoverRef.current.getBoundingClientRect(); popoverDragOffset.current = { x: event.clientX - rect.left, y: event.clientY - rect.top }; setPopoverPosition({ left: rect.left, top: rect.top }); event.currentTarget.setPointerCapture(event.pointerId); event.preventDefault(); }} onPointerMove={movePopover} onPointerUp={stopMovingPopover} onPointerCancel={stopMovingPopover} onDoubleClick={() => { setPopoverPosition(null); setPopoverSize(null); }}>
         <span>{selection.organization} · {selection.family}</span>

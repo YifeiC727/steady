@@ -2,7 +2,7 @@
 export type PromptMode = "none" | "bullets" | "full";
 export type InterviewLanguage = "English" | "中文" | "Bilingual";
 export type InterviewTrack = "behavioral" | "product_case";
-export type ProductCaseType = "mixed" | "product_design" | "root_cause" | "product_success" | "product_strategy" | "product_launch" | "prioritization" | "estimation" | "technical" | "model_evaluation";
+export type ProductCaseType = "mixed" | "product_design" | "root_cause" | "product_success" | "product_strategy" | "product_launch" | "prioritization" | "estimation" | "technical" | "model_evaluation" | "tech_consulting";
 export type CoachingMode = "interviewer" | "silent" | "checkpoints" | "live";
 
 export type InterviewConfig = {
@@ -22,6 +22,7 @@ export type InterviewConfig = {
   voiceConversation: boolean;
   startingQuestionId?: string;
   startingQuestionText?: string;
+  startingCasePrompt?: string;
 };
 
 export type QuestionMeta = {
@@ -80,7 +81,7 @@ export type Session = {
   questions: string[];
   questionMeta?: QuestionMeta[];
   casePrompt?: string;
-  casePromptOrigin?: "candidate-reported" | "ai-variant-grounded-in-reported-prompts";
+  casePromptOrigin?: "candidate-reported" | "practice-scenario" | "ai-variant-grounded-in-reported-prompts";
   answers: InterviewAnswer[];
   createdAt: string;
   completedAt?: string;

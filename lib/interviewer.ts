@@ -13,51 +13,51 @@ const BEHAVIORAL = [
 ];
 
 const BEHAVIORAL_FOCI = [
-  { competency: "leadership without formal authority", lens: "a project where the candidate personally created alignment or momentum" },
+  { competency: "leadership without formal authority", lens: "a project where you personally created alignment or momentum" },
   { competency: "stakeholder conflict and influence", lens: "a concrete disagreement, trade-off, or competing priority" },
-  { competency: "failure, learning, and growth mindset", lens: "an approach that did not work and what the candidate changed" },
+  { competency: "failure, learning, and growth mindset", lens: "an approach that did not work and what you changed" },
   { competency: "prioritization under constraints", lens: "a decision involving limited time, engineering capacity, data, or scope" },
-  { competency: "customer focus and product judgment", lens: "how the candidate identified a real user need and translated it into a decision" },
-  { competency: "data-driven decision making", lens: "a time analysis or experimentation changed the candidate's recommendation" },
+  { competency: "customer focus and product judgment", lens: "how you identified a real user need and turned it into a decision" },
+  { competency: "data-driven decision making", lens: "a time analysis or an experiment changed your recommendation" },
   { competency: "ambiguity and initiative", lens: "a situation with unclear ownership, requirements, or path forward" },
   { competency: "cross-functional technical collaboration", lens: "working with engineering, research, design, operations, or business partners" },
   { competency: "communication and persuasion", lens: "explaining a complex recommendation to a skeptical or non-technical audience" },
   { competency: "execution in a fast-paced environment", lens: "handling changing priorities, deadlines, or multiple workstreams" },
   { competency: "receiving or giving difficult feedback", lens: "a moment when feedback materially changed the work or relationship" },
-  { competency: "motivation and role fit", lens: "why the candidate's trajectory and interests make this role the right next step" },
-  { competency: "innovation and creative problem solving", lens: "an unconventional approach the candidate introduced and why it was better than the obvious solution" },
-  { competency: "zero-to-one product thinking", lens: "how the candidate discovered, scoped, or built something that had no established playbook" },
-  { competency: "process innovation", lens: "a workflow the candidate redesigned, automated, or made meaningfully more reliable" },
+  { competency: "motivation and role fit", lens: "why your path and interests make this role the right next step" },
+  { competency: "innovation and creative problem solving", lens: "an unconventional approach you introduced and why it was better than the obvious solution" },
+  { competency: "zero-to-one product thinking", lens: "how you scoped or built something that had no established playbook" },
+  { competency: "process innovation", lens: "a workflow you redesigned or made much more reliable" },
   { competency: "calculated risk taking", lens: "a decision to try an uncertain approach and how the downside was managed" },
-  { competency: "disagreeing and committing", lens: "a time the candidate challenged a decision, then supported the final direction" },
-  { competency: "recovering a delayed project", lens: "how the candidate diagnosed slippage, reset scope, and rebuilt confidence" },
+  { competency: "disagreeing and committing", lens: "a time you challenged a decision, then supported the final direction" },
+  { competency: "recovering a delayed project", lens: "a project that was slipping and how you got it back on track" },
   { competency: "quality versus speed", lens: "a real decision between shipping quickly and improving reliability or completeness" },
-  { competency: "ethical judgment", lens: "a product, data, privacy, or user-safety concern the candidate had to surface" },
-  { competency: "inclusive collaboration", lens: "how the candidate made sure quieter, remote, or differently specialized teammates influenced a decision" },
-  { competency: "learning a new technical domain", lens: "how the candidate became credible quickly enough to make a product decision" },
-  { competency: "situational onboarding", lens: "imagine joining an unfamiliar team; ask what the candidate would do in the first weeks and why" },
+  { competency: "ethical judgment", lens: "a product or user-safety concern you had to raise" },
+  { competency: "inclusive collaboration", lens: "how you made sure quieter or remote teammates had a say in a decision" },
+  { competency: "learning a new technical domain", lens: "how you earned credibility quickly enough to make a product decision" },
+  { competency: "situational onboarding", lens: "imagine you join an unfamiliar team. What would you do in your first weeks, and why?" },
   { competency: "situational engineering pushback", lens: "imagine engineering says a promised feature is infeasible shortly before launch" },
   { competency: "situational executive disagreement", lens: "imagine a senior leader requests a direction that conflicts with user evidence" },
   { competency: "situational data conflict", lens: "imagine qualitative feedback and quantitative data point in opposite directions" },
   { competency: "situational teammate underperformance", lens: "imagine a critical collaborator repeatedly misses commitments" },
   { competency: "situational ambiguous ownership", lens: "imagine an important problem sits between teams and nobody owns it" },
-  { competency: "explaining technical complexity", lens: "explain one technical concept from the resume to a non-technical stakeholder without losing the decision-relevant detail" },
+  { competency: "explaining technical complexity", lens: "explain one technical concept from your resume to a non-technical stakeholder without losing the decision-relevant detail" },
   { competency: "working deeply with data", lens: "a time you conducted an in-depth analysis and made sure the team focused on the right users, outcome, or decision" },
-  { competency: "experiment judgment", lens: "a time the candidate designed, interpreted, or challenged an experiment" },
+  { competency: "experiment judgment", lens: "a time you designed or challenged an experiment" },
   { competency: "metric definition", lens: "choose one resume metric and explain precisely how it was calculated, validated, and connected to impact" },
   { competency: "favorite product judgment", lens: "a favorite product, what user need it solves unusually well, one weakness, and one prioritized improvement" },
-  { competency: "favorite Microsoft product", lens: "a Microsoft product the candidate knows well, its differentiated value, a pain point, and a defensible improvement" },
-  { competency: "product taste", lens: "a product design the candidate dislikes and the underlying product principle it violates" },
-  { competency: "technology trend judgment", lens: "how the candidate keeps up with technology trends and separates durable shifts from hype" },
-  { competency: "go-to-market thinking", lens: "how the candidate would connect product scope, target users, adoption, and launch learning" },
-  { competency: "strength and self-awareness", lens: "a strength with evidence and a weakness the candidate is actively changing" },
+  { competency: "favorite product from the company", lens: "a product from the company you are interviewing with that you know well, what makes it different, one pain point, and how you would improve it" },
+  { competency: "product taste", lens: "a product design you dislike and the product principle it breaks" },
+  { competency: "technology trend judgment", lens: "how you keep up with technology trends and tell lasting shifts from hype" },
+  { competency: "go-to-market thinking", lens: "how you would plan the launch of a product, from target users to what you would learn" },
+  { competency: "strength and self-awareness", lens: "a strength you can back up with evidence and a weakness you are working on" },
   { competency: "career choice", lens: "why product management rather than a purely technical, analytics, research, or strategy role" },
   { competency: "going beyond assigned responsibilities", lens: "a time you deliberately took on valuable work outside your formal scope without neglecting your core responsibilities" },
   { competency: "using AI effectively and responsibly at work", lens: "how you used AI to improve a real workflow, what remained under human judgment, and how you verified the output" },
 ] as const;
 
-// Paraphrased anchors from public Microsoft PM/TPM candidate reports. These remain separate from AI-created variants.
-const MICROSOFT_REPORTED_BEHAVIORAL_ANCHORS = [
+// Paraphrased anchors from public PM/TPM candidate reports. These remain separate from AI-created variants.
+const REPORTED_BEHAVIORAL_ANCHORS = [
   "Which previous internship was your favorite, and why?",
   "What makes a product good?",
   "What makes someone an effective product manager?",
@@ -65,14 +65,14 @@ const MICROSOFT_REPORTED_BEHAVIORAL_ANCHORS = [
   "Walk me through your resume and explain the decisions connecting each step.",
   "Describe a conflict you managed and what you personally did.",
   "What is one genuine strength and one weakness you are working on?",
-  "What is your favorite Microsoft product, and how would you improve it?",
+  "What is your favorite product from the company you are interviewing with, and how would you improve it?",
   "Tell me about a time you demonstrated leadership while working as part of a team.",
   "Choose a project from your resume. What would you improve if you rebuilt it today?",
   "How would you make one of your past projects useful to more customers?",
   "For one project, how did you trade off user-interface quality against functionality?",
-  "What recurring problem have you experienced with a Microsoft product you use?",
+  "What recurring problem have you had with a product from this company?",
   "Tell me about your background and why it led you toward product management.",
-  "Why Microsoft, and why this product-management role now?",
+  "Why this company, and why this product-management role now?",
   "Walk me through the most technical project on your resume.",
   "Which programming languages and frameworks have you actually used, and what did you personally build with them?",
   "Which APIs have you worked with, and what product capability did each API enable?",
@@ -82,21 +82,21 @@ const MICROSOFT_REPORTED_BEHAVIORAL_ANCHORS = [
 ] as const;
 
 const CV_DEEP_DIVE_LENSES = [
-  "Pick the strongest metric on the resume. Ask for its numerator, denominator, data source, baseline, and causal caveat.",
-  "Pick a technically impressive bullet. Ask what the candidate personally implemented versus what the team already had.",
-  "Pick a model or algorithm. Ask why that approach beat the simplest reasonable baseline and what failed first.",
-  "Pick a data pipeline. Ask where data quality could silently fail and how the candidate detected it.",
-  "Pick an experiment. Ask about randomization, sample size, guardrails, and what result would have changed the decision.",
-  "Pick an impact claim. Ask how the candidate knows the work caused the outcome rather than merely correlating with it.",
-  "Pick a project with many tools listed. Ask which tool was essential, which was replaceable, and why.",
-  "Pick a collaboration claim. Ask for the exact disagreement, the candidate's recommendation, and what was ultimately rejected.",
-  "Pick a research project. Ask the candidate to explain its core technical idea to a business leader in sixty seconds.",
-  "Pick a shipped product. Ask what the candidate would remove if engineering capacity were cut in half.",
-  "Pick a result that improved. Ask what countermetric might have worsened and whether it was monitored.",
-  "Pick a project. Ask which assumption is most likely wrong and how the candidate would test it next week.",
-  "Ask which resume bullet the candidate would be least comfortable defending to the engineer who built the system.",
-  "Ask for one decision where the candidate's recommendation was overruled and what happened afterward.",
-  "Ask the candidate to draw the end-to-end data or request flow behind one product claim, then identify its weakest dependency.",
+  "Pick the strongest metric on your resume. How was it calculated, what was the baseline, and what could make it misleading?",
+  "Pick the most technical bullet on your resume. What did you build yourself, and what did the team already have?",
+  "Pick a model or algorithm you used. Why was it better than the simplest option, and what did you try first that failed?",
+  "Pick a data pipeline you worked on. Where could bad data slip through unnoticed, and how did you catch it?",
+  "Pick an experiment you ran. How did you set it up, and what result would have changed your decision?",
+  "Pick an impact claim on your resume. How do you know your work caused that result?",
+  "Pick a project where you list many tools. Which tool was essential, and which could you have replaced?",
+  "Pick a project where you worked closely with others. What exactly did you disagree about, what did you recommend, and what was rejected?",
+  "Pick a research project. Explain its core technical idea to a business leader in sixty seconds.",
+  "Pick a product you shipped. What would you remove if engineering capacity were cut in half?",
+  "Pick a result you improved. What else might have gotten worse, and did you track it?",
+  "Pick a project. Which assumption is most likely wrong, and how would you test it next week?",
+  "Which resume bullet would you be least comfortable defending to the engineer who built the system?",
+  "Tell me about a decision where your recommendation was overruled. What happened afterward?",
+  "Walk me through the end-to-end data flow behind one product claim on your resume. Where is it weakest?",
 ] as const;
 
 const BCG_PLATINION_QUESTIONS = [
@@ -135,16 +135,16 @@ function nextBehavioralFocus() {
   return selected;
 }
 function nextReportedAnchor() {
-  const available = MICROSOFT_REPORTED_BEHAVIORAL_ANCHORS.filter((question) => !recentReportedAnchors.includes(question));
-  const selected = randomItem(available.length ? available : MICROSOFT_REPORTED_BEHAVIORAL_ANCHORS);
+  const available = REPORTED_BEHAVIORAL_ANCHORS.filter((question) => !recentReportedAnchors.includes(question));
+  const selected = randomItem(available.length ? available : REPORTED_BEHAVIORAL_ANCHORS);
   recentReportedAnchors = [...recentReportedAnchors, selected].slice(-7);
   return selected;
 }
 
 export type BehavioralBankItem = { id: string; primaryCategory: "Behavioral" | "Why company" | "Resume deep dive"; secondaryCategory: string; category: string; prompt: string; source: "candidate-reported" | "structured-bank" };
 export function getBehavioralQuestionBank(): BehavioralBankItem[] {
-  const reported = MICROSOFT_REPORTED_BEHAVIORAL_ANCHORS.map((prompt, index) => { const id = `msft-reported-${index + 1}`; const primaryCategory = index === 14 ? "Why company" as const : [4, 15, 16, 17, 18].includes(index) ? "Resume deep dive" as const : "Behavioral" as const; return { id, primaryCategory, secondaryCategory: primaryCategory === "Why company" ? "Company & role motivation" : primaryCategory === "Resume deep dive" ? "Experience & technical depth" : "Candidate-reported behavioral", category: primaryCategory === "Behavioral" ? "Microsoft reported" : primaryCategory, prompt, source: "candidate-reported" as const }; });
-  const competencies = BEHAVIORAL_FOCI.map((focus, index) => { const why = [11, 38].includes(index); return { id: `competency-${index + 1}`, primaryCategory: why ? "Why company" as const : "Behavioral" as const, secondaryCategory: why ? "Career & role motivation" : focus.competency, category: focus.competency, prompt: focus.lens.match(/^(imagine|explain|walk|choose)/i) ? `${focus.lens.charAt(0).toUpperCase()}${focus.lens.slice(1)}.` : `Tell me about ${focus.lens}.`, source: "structured-bank" as const }; });
+  const reported = REPORTED_BEHAVIORAL_ANCHORS.map((prompt, index) => { const id = `msft-reported-${index + 1}`; const primaryCategory = index === 14 ? "Why company" as const : [4, 15, 16, 17, 18].includes(index) ? "Resume deep dive" as const : "Behavioral" as const; return { id, primaryCategory, secondaryCategory: primaryCategory === "Why company" ? "Company & role motivation" : primaryCategory === "Resume deep dive" ? "Experience & technical depth" : "Candidate-reported behavioral", category: primaryCategory === "Behavioral" ? "Candidate reported" : primaryCategory, prompt, source: "candidate-reported" as const }; });
+  const competencies = BEHAVIORAL_FOCI.map((focus, index) => { const why = [11, 38].includes(index); return { id: `competency-${index + 1}`, primaryCategory: why ? "Why company" as const : "Behavioral" as const, secondaryCategory: why ? "Career & role motivation" : focus.competency, category: focus.competency, prompt: focus.lens.match(/^(imagine|explain|walk|choose)/i) ? `${focus.lens.charAt(0).toUpperCase()}${focus.lens.slice(1)}${/[.?!]$/.test(focus.lens) ? "" : "."}` : `Tell me about ${focus.lens}.`, source: "structured-bank" as const }; });
   const deepDives = CV_DEEP_DIVE_LENSES.map((prompt, index) => ({ id: `cv-deep-dive-${index + 1}`, primaryCategory: "Resume deep dive" as const, secondaryCategory: "Evidence & ownership", category: "CV deep dive", prompt: prompt.replace(/^Pick /, "Choose ").replace(/^Ask /, ""), source: "structured-bank" as const }));
   const bcg = BCG_PLATINION_QUESTIONS.map((item, index) => ({ id: `bcg-platinion-${index + 1}`, ...item, category: item.secondaryCategory, source: "structured-bank" as const }));
   return [...bcg, ...reported, ...competencies, ...deepDives];
@@ -163,9 +163,9 @@ export async function generateBehavioralQuestionRecord(config: InterviewConfig, 
     const useReportedAnchor = answers.length === 0 && Math.random() < .42;
     const useDeepDive = answers.length === 0 && !useReportedAnchor && Math.random() < .38;
     if (useReportedAnchor) {
-      const anchor = nextReportedAnchor(); const index = MICROSOFT_REPORTED_BEHAVIORAL_ANCHORS.indexOf(anchor);
+      const anchor = nextReportedAnchor(); const index = REPORTED_BEHAVIORAL_ANCHORS.indexOf(anchor);
       selected = bank.find((item) => item.id === `msft-reported-${index + 1}`)!;
-      direction = `Use this paraphrased candidate-reported Microsoft interview anchor. Preserve the tested skill but tailor wording only when the resume makes that necessary: ${anchor}`;
+      direction = `Use this paraphrased candidate-reported interview anchor. Preserve the tested skill but tailor wording only when the resume makes that necessary: ${anchor}`;
     } else if (useDeepDive) {
       const lens = randomItem(CV_DEEP_DIVE_LENSES); const index = CV_DEEP_DIVE_LENSES.indexOf(lens);
       selected = bank.find((item) => item.id === `cv-deep-dive-${index + 1}`)!;
@@ -189,11 +189,11 @@ Do not default to stakeholder alignment at the candidate's most recent company u
 
 const CASE_PROMPTS: Record<Exclude<ProductCaseType, "mixed">, string[]> = {
   // Candidate-reported prompts only. AI-created variants are generated separately and never inserted back into this bank.
-  product_design: ["Design a garbage-recycling system and discuss its functions and target audience.", "How would you design a vending machine?", "Design a clock to be used by children.", "As a Microsoft PM, design a refrigerator to launch within one year, then explain how you would test it in the market.", "A customer asks you to build an elevator. What requirements would you gather?", "How would you build a product around movies for Facebook?", "Design a product for volunteering.", "Design a travel product for Instagram.", "Design a rideshare product for senior citizens.", "What features would you change in Photoshop?"],
+  product_design: ["Design a garbage-recycling system and discuss its functions and target audience.", "How would you design a vending machine?", "Design a clock to be used by children.", "As a PM, design a refrigerator to launch within one year, then explain how you would test it in the market.", "A customer asks you to build an elevator. What requirements would you gather?", "How would you build a product around movies for Facebook?", "Design a product for volunteering.", "Design a travel product for Instagram.", "Design a rideshare product for senior citizens.", "What features would you change in Photoshop?"],
   root_cause: ["Newly registered Facebook users declined by 10%. What data would you examine to understand and fix the problem?", "Uber sees more ride demand to airports than from airports. How would you diagnose the difference?"],
   product_success: ["How would you set goals and metrics for Facebook Reels?", "How would you evaluate the success of Facebook Reactions?", "How would you measure the success of Amazon Returns?", "How would you quantify customer satisfaction on Amazon Prime Video?"],
   product_strategy: ["How should Adobe approach its Creative Cloud storage offering?", "What is the biggest threat to Adobe this year?", "Mark Zuckerberg says Meta needs to do something for travel. What would you build?"],
-  product_launch: ["As a Microsoft PM, design a refrigerator to launch within one year. What would your next step be, and how would you launch it to test the market?"],
+  product_launch: ["As a PM, design a refrigerator to launch within one year. What would your next step be, and how would you launch it to test the market?"],
   prioritization: ["How would you prioritize feature requests from discounted education customers versus enterprise customers at Adobe?"],
   estimation: ["Estimate the annual network bandwidth required for the world’s most popular mobile messaging product."],
   technical: ["Design the data model and basic API structure for a recommendation system supporting real-time personalization and batch processing for more than 100 million customers.", "Design a privacy-control system for a new Alexa ambient-sensing feature."],

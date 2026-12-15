@@ -13,14 +13,64 @@ function compile(stories: StoredStoryDefinition[]): StoryDefinition[] {
   return stories.map((story) => ({ ...story, patterns: story.patterns.map((pattern) => new RegExp(pattern, "i")) }));
 }
 
-export async function getStoryBank() {
+const storiesFile = () => path.join(process.cwd(), "data", "profile", "stories.json");
+
+async function readStoredStories(): Promise<StoredStoryDefinition[] | null> {
   try {
-    const file = path.join(process.cwd(), "data", "profile", "stories.json");
-    const stored = JSON.parse(await fs.readFile(file, "utf8")) as StoredStoryDefinition[];
-    return compile(stored);
+    const stored = JSON.parse(await fs.readFile(storiesFile(), "utf8"));
+    return Array.isArray(stored) ? stored as StoredStoryDefinition[] : null;
   } catch {
-    return compile(DEFAULT_STORIES);
+    return null;
   }
+}
+
+export async function getStoryBank() {
+  return compile((await readStoredStories()) || DEFAULT_STORIES);
+}
+
+export function isExampleStory(id: string) {
+  return DEFAULT_STORIES.some((story) => story.id === id);
+}
+
+const escapeKeyword = (keyword: string) => keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const unescapeKeyword = (pattern: string) => pattern.replace(/\\(.)/g, "$1");
+
+// Keywords are shown to the user as plain words; stored patterns stay regular expressions for matching.
+export function keywordsFor(story: StoryDefinition) {
+  return story.patterns.map((pattern) => unescapeKeyword(pattern.source));
+}
+
+export type StoryInput = { id?: string; title: string; organization: string; summary: string; facts: string[]; keywords: string[] };
+
+async function writeStories(stories: StoredStoryDefinition[]) {
+  await fs.mkdir(path.dirname(storiesFile()), { recursive: true });
+  await fs.writeFile(storiesFile(), JSON.stringify(stories, null, 2));
+}
+
+export async function saveStory(input: StoryInput) {
+  const title = input.title.trim();
+  if (!title) throw new Error("A story needs a title.");
+  const keywords = input.keywords.map((word) => word.trim()).filter(Boolean);
+  // The examples are replaced, not kept, once the user saves a story of their own.
+  const current = (await readStoredStories()) || [];
+  const existing = input.id ? current.find((story) => story.id === input.id) : undefined;
+  const id = existing?.id || `story-${Date.now().toString(36)}`;
+  const story: StoredStoryDefinition = {
+    ...existing,
+    id,
+    title,
+    organization: input.organization.trim(),
+    summary: input.summary.trim(),
+    facts: input.facts.map((fact) => fact.trim()).filter(Boolean),
+    patterns: (keywords.length ? keywords : [title]).map(escapeKeyword),
+  };
+  await writeStories(existing ? current.map((item) => (item.id === id ? story : item)) : [...current, story]);
+  return story;
+}
+
+export async function deleteStory(id: string) {
+  const current = (await readStoredStories()) || [];
+  await writeStories(current.filter((story) => story.id !== id));
 }
 
 export function identifyStory(text: string, stories: StoryDefinition[]) {

@@ -2,7 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
 import { getBehavioralQuestionBank } from "@/lib/interviewer";
-import { getStoryBank, identifyStory } from "@/lib/story-bank";
+import { deleteStory, getStoryBank, identifyStory, isExampleStory, keywordsFor, saveStory, type StoryInput } from "@/lib/story-bank";
 import { getBestAnswerSelections } from "@/lib/store";
 import type { InterviewAnswer, Session } from "@/lib/types";
 
@@ -12,9 +12,9 @@ type StoryAttempt = InterviewAnswer & { sessionId: string; competency: string };
 const MOTIVATION_QUESTIONS = [
   { id: "msft-reported-14", label: "Tell me about yourself" },
   { id: "competency-39", label: "Why Product Management" },
-  { id: "msft-reported-15", label: "Why Microsoft" },
+  { id: "msft-reported-15", label: "Why this company" },
   { id: "msft-reported-1", label: "Favorite internship" },
-  { id: "msft-reported-8", label: "Favorite Microsoft product" },
+  { id: "msft-reported-8", label: "Favorite product from the company" },
   { id: "msft-reported-4", label: "Favorite product in general" },
   { id: "msft-reported-3", label: "Effective product manager" },
   { id: "msft-reported-2", label: "What makes a product good" },
@@ -27,14 +27,14 @@ function inferCompetency(question: string, questionId: string | undefined, fallb
   const reported: Record<string, string> = {
     "msft-reported-1": "motivation and role fit", "msft-reported-2": "product judgment", "msft-reported-3": "product management judgment",
     "msft-reported-4": "favorite product judgment", "msft-reported-5": "career narrative", "msft-reported-6": "stakeholder conflict and influence",
-    "msft-reported-7": "strength and self-awareness", "msft-reported-8": "favorite Microsoft product", "msft-reported-9": "leadership without formal authority",
+    "msft-reported-7": "strength and self-awareness", "msft-reported-8": "favorite product from the company", "msft-reported-9": "leadership without formal authority",
     "msft-reported-10": "failure, learning, and growth mindset", "msft-reported-11": "customer focus and product judgment", "msft-reported-12": "product trade-offs",
     "msft-reported-13": "product judgment", "msft-reported-14": "career narrative", "msft-reported-15": "motivation and role fit",
     "msft-reported-16": "technical depth", "msft-reported-17": "technical depth", "msft-reported-18": "technical depth",
     "msft-reported-19": "cross-functional technical collaboration", "msft-reported-20": "technology trend judgment", "msft-reported-21": "go-to-market thinking",
   };
   if (questionId && reported[questionId]) return reported[questionId];
-  if (!['Microsoft reported', 'Saved variation', 'CV deep dive'].includes(fallback)) return fallback;
+  if (!['Candidate reported', 'Microsoft reported', 'Saved variation', 'CV deep dive'].includes(fallback)) return fallback;
   if (/zero.to.one|from scratch|no prior framework|no established playbook/.test(text)) return "zero-to-one product thinking";
   if (/conflict|disagree|differing priorities|align multiple stakeholders/.test(text)) return "stakeholder conflict and influence";
   if (/leadership|lead a team/.test(text)) return "leadership without formal authority";
@@ -44,7 +44,7 @@ function inferCompetency(question: string, questionId: string | undefined, fallb
   if (/experiment|analysis|data/.test(text)) return "data-driven decision making";
   if (/trade.off|limited time|capacity|scope|prioriti/.test(text)) return "prioritization under constraints";
   if (/feedback|mistake|did not work|improve if you rebuilt/.test(text)) return "failure, learning, and growth mindset";
-  if (/why microsoft|why product|favorite internship|background/.test(text)) return "motivation and role fit";
+  if (/why microsoft|why this company|why product|favorite internship|background/.test(text)) return "motivation and role fit";
   return fallback === "CV deep dive" ? "resume deep dive" : "behavioral variation";
 }
 
@@ -99,7 +99,7 @@ export async function GET() {
         score: attempt.feedback?.score || null,
       };
       });
-    return { id: story.id, title: story.title, organization: story.organization, summary: story.summary, facts: story.facts, attemptCount: story.attempts.length, competencies: competencyLinks.map((item) => item.competency), competencyLinks, questions: [...new Set(story.attempts.map((attempt) => attempt.question))], bestAttempt: sorted[0] || null };
+    return { id: story.id, title: story.title, organization: story.organization, summary: story.summary, facts: story.facts, keywords: keywordsFor(story), example: isExampleStory(story.id), attemptCount: story.attempts.length, competencies: competencyLinks.map((item) => item.competency), competencyLinks, questions: [...new Set(story.attempts.map((attempt) => attempt.question))], bestAttempt: sorted[0] || null };
   });
   const motivations = MOTIVATION_QUESTIONS.map(({ id, label }) => {
     const attempts = motivationAttempts.get(id) || [];
@@ -121,4 +121,25 @@ export async function GET() {
     };
   });
   return NextResponse.json({ stories: result, motivations, unmatchedCount: unmatched.length }, { headers: { "Cache-Control": "no-store" } });
+}
+
+export async function POST(request: Request) {
+  const body = await request.json().catch(() => null) as Partial<StoryInput> | null;
+  if (!body?.title?.trim()) return NextResponse.json({ error: "A story needs a title." }, { status: 400 });
+  const story = await saveStory({
+    id: typeof body.id === "string" ? body.id : undefined,
+    title: body.title,
+    organization: typeof body.organization === "string" ? body.organization : "",
+    summary: typeof body.summary === "string" ? body.summary : "",
+    facts: Array.isArray(body.facts) ? body.facts.filter((fact): fact is string => typeof fact === "string") : [],
+    keywords: Array.isArray(body.keywords) ? body.keywords.filter((word): word is string => typeof word === "string") : [],
+  });
+  return NextResponse.json({ id: story.id });
+}
+
+export async function DELETE(request: Request) {
+  const id = new URL(request.url).searchParams.get("id");
+  if (!id) return NextResponse.json({ error: "Missing story id." }, { status: 400 });
+  await deleteStory(id);
+  return NextResponse.json({ ok: true });
 }

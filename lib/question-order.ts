@@ -1,12 +1,12 @@
 const OPENING_SEQUENCE = [
   "msft-reported-14", // Tell me about yourself
-  "msft-reported-15", // Why Microsoft / why this role
+  "msft-reported-15", // Why this company / why this role
   "competency-39",    // Why PM
   "msft-reported-5",  // Resume walkthrough
   "msft-reported-1",  // Favorite internship
   "msft-reported-3",  // Effective PM
   "msft-reported-2",  // What makes a product good
-  "msft-reported-8",  // Favorite Microsoft product
+  "msft-reported-8",  // Favorite product from the company
   "msft-reported-4",  // Favorite app
   "msft-reported-7",  // Strength and weakness
 ] as const;
@@ -41,7 +41,7 @@ const CORE_BEHAVIORAL_SEQUENCE = [
 
 const PRODUCT_AND_TECH_SEQUENCE = [
   "competency-33",    // Favorite product
-  "competency-34",    // Favorite Microsoft product
+  "competency-34",    // Favorite product from the company
   "competency-35",    // Product taste
   "competency-36",    // Technology trends
   "competency-37",    // Go to market

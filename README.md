@@ -1,103 +1,126 @@
 # Steady
 
-**A privacy-minded interview practice workspace that helps people rehearse, retrieve, and improve answers without inventing their experience.**
+![Steady: practice interviews with your own stories](docs/images/steady-overview.png)
 
-Steady combines structured mock interviews, reusable story mapping, product-case practice, delivery signals, and a consent-first live companion. The product is built around a simple constraint: AI may help organize and retrieve what the candidate already knows, but it should not fabricate evidence, silently rewrite history, or turn private practice data into a public dataset.
+Steady is an app for practicing job interviews. It solves three problems I had when I prepared for product manager interviews.
 
-[Run locally](#run-locally) · [Try the Live Companion](#live-mock-companion) · [Read the product spec](docs/teams-mock-copilot-prd.md)
+## The problems
 
-## What Steady does
+![Three problems and how Steady solves each one](docs/images/steady-problems.png)
 
-### Practice
+### 1. Practice questions are generic
 
-- Run a full behavioral mock or record one answer at a time.
-- Keep multiple attempts and explicitly choose a Best Answer.
-- Receive adaptive follow-ups grounded in the current question, prior answers, resume, and role context.
-- Repair obvious ASR errors without silently strengthening or rewriting factual claims.
+Most question lists are the same for everyone. Real interviewers ask about your resume and the job you applied for. Practicing with a generic list does not prepare you for that. The help you need also changes over time. At first you need help structuring your answers. Later you need an interviewer who gives no hints at all. Most tools offer only one of these.
 
-### Organize
+**What Steady does:** It writes behavioral questions from your resume and the job description. Some of them dig into specific projects on your resume. Case questions match the role and company you enter. You also choose how much help you get during the mock interview. Start with a lot of support. Then turn it down until it feels like the real thing.
 
-- Map canonical interview questions into reusable mother-question themes.
-- Connect one experience to multiple competencies in the Story Bank.
-- Preserve the difference between a raw transcript, a repaired transcript, and a reviewed answer.
+### 2. Too many questions, too few stories
 
-### Explore product cases
+There are hundreds of behavioral questions. Most candidates have only a handful of strong experiences to answer them with. Each experience can answer many questions. A product launch can be a leadership story. It can also be a story about conflict or failure. It is hard to keep track of which story fits which question. It is also hard to see which question types none of your stories cover.
 
-- Practice product design, root-cause analysis, metrics, strategy, launch, prioritization, estimation, technical product sense, and model evaluation.
-- Keep one case prompt fixed while the interviewer asks follow-ups around it.
-- Include working notes in the final review without treating them as hidden ground truth.
+**What Steady does:** The Story Bank sorts every answer you practice under the experience it uses. It shows which question types each story already covers. It also shows your best answer for each one.
 
-### Review delivery
+### 3. Nerves make you forget what you prepared
 
-- Inspect transcript, pacing, WPM, and optional gaze patterns.
-- Compute gaze landmarks in the browser and send only aggregate coaching signals to the server.
-- Treat delivery labels as explainable coaching cues—not claims about intent, honesty, or cheating.
+You can know a story well and still go blank when you are nervous. A mock interview with a friend can feel tense too. The question comes in different words. You do not connect it to the story you prepared.
 
-## Live Mock Companion
+**What Steady does:** The Live Companion runs during a mock interview. It listens to the question and shows the saved answers that fit it best. This helps you practice linking new questions to your own stories.
 
-The [`live-companion/`](live-companion/) app supports **consented mock interviews** in Teams on the web:
+Steady does not write answers for you. It helps you prepare and organize your own answers.
 
-```text
-shared interviewer audio
-          ↓
-transcription-only Realtime session
-          ↓
-question boundary detection
-          ↓
-read-only Best Answer index
-          ↓
-Top 3 grounded matches + source previews
-          ↓
-manual review / downloadable session summary
-```
+## Tailored mock interviews
 
-It captures the shared remote tab audio rather than the candidate's microphone when headphones are used. A manual question field and **Search now** action remain available when automatic segmentation is wrong.
+Before a mock interview, you enter the role and company. You paste your resume and, if you have it, the job description. Behavioral questions draw on both. Follow-up questions react to what you just said.
 
-The retrieval layer combines TF-IDF similarity, intent concepts, mother-theme matching, and entity overlap. Full answer bodies remain server-side until the user explicitly opens one result.
+You can set how much help you get. **Answer support** works for both behavioral and case interviews:
+
+| Level | What you see |
+| --- | --- |
+| Question only | Just the question |
+| Key anchors | A few short reminders, such as "Lead with the answer" |
+| Full map | A full answer structure to follow |
+
+Case interviews have a second setting. It controls how the interviewer behaves:
+
+| Interviewer style | What happens |
+| --- | --- |
+| Real interviewer | The interviewer stays restrained. It answers questions but does not guide you. |
+| Silent until report | No feedback until the case ends |
+| Feedback after each answer | A short check after every answer |
+| Live structure + checkpoints | The case structure is shown as you go. You also get feedback after each answer. |
+
+Case types: product design · metrics · root cause · strategy · prioritization · estimation · launch · model evaluation
+
+## Story Bank
+
+Open the Story Bank and click **Add story** for each core experience. You give it a title and a short summary. You also list the key facts and a few keywords you use when you tell it. Steady then sorts every behavioral answer you practice under the story it uses.
+
+A new install shows two example stories. They disappear once you add your own.
+
+For each experience, the Story Bank shows:
+
+- which question types it already covers, such as leadership or conflict
+- your best answer for each of those question types
+- how many times you have practiced it
+
+Questions like "Tell me about yourself" and "Why this company" have their own section. They are not tied to one experience.
+
+## Other features
+
+**Practice**
+
+- Answer a single question instead of running a full mock interview.
+- Answer the same question several times and mark the attempt you like best.
+- Fix speech-recognition mistakes in your transcript. Steady does not change what you said.
+- Take notes during a case. The notes are included in your review.
+
+**Group similar questions**
+
+- Steady groups questions that ask for the same thing. For example, "a conflict with a teammate" and "a disagreement with your manager" go in the same group.
+
+**Review how you spoke**
+
+- Read your transcript and see how fast you spoke.
+- Optionally see where you were looking. Eye tracking runs in your browser. Only summary numbers go to the server.
+
+## Live Companion
+
+The `live-companion/` folder contains a separate app for mock interviews. A friend asks you questions on a video call. The app listens to the question. It then shows the three saved answers that fit best. You can open any of them to see the full answer.
+
+If the app misses a question, you can type it in and click **Search now**. After the mock interview, you can see which questions none of your stories covered.
 
 ## Results
 
-| Metric | Result | Why it matters |
-| --- | --- | --- |
-| **Best Answer Recall@3** | **98.4%** (93.3% on held-out paraphrases) | The correct experience stays available despite different interviewer wording. |
-| **Theme Recall@3** | **100%** | The system recognizes the underlying competency, not only lexical overlap. |
-| **Top 3 retrieval latency, P95** | **< 10 ms** | Retrieval adds no noticeable delay to a live conversation. |
-| Stable question text, P95 | ≤ 2.5 s target, benchmark in progress | The interface should not lag behind the interviewer. |
+![Search results: 98.4% top-3 accuracy, 93.3% on reworded questions, under 10 ms](docs/images/steady-results.png)
 
-Measured with `npm run eval` against a private store of 46 reviewed Best Answers. The private store is not published; the repository ships a synthetic set so the eval can be reproduced.
+| Metric | Result |
+| --- | --- |
+| The right saved answer is in the top 3 | **98.4%** of questions (93.3% for reworded questions not used in tuning) |
+| The right question group is in the top 3 | **100%** |
+| Search time, 95th percentile | **under 10 ms** |
 
-## Privacy boundaries
+These numbers come from `npm run eval`, run against 46 of my own saved answers. Those answers are private and not in this repository. The repository includes a small made-up set so you can run the same evaluation.
 
-- Practice sessions live in `data/`; recordings live in `uploads/`. Both are ignored by Git.
-- Environment files and API keys are excluded from version control.
-- Audio/video recording is opt-in rather than implicit.
-- The Live Companion reads the Best Answer store but never writes to it.
-- Raw shared audio is streamed for transcription and is not saved by the companion.
-- Review exports omit audio and full Best Answer bodies.
-- API logs must not contain Realtime tokens, full answers, or audio content.
-- Screen sharing is optional; sampled frames are used for the active response and are not written to session storage.
+## Privacy
 
-## Architecture
+- Practice sessions are saved in `data/` and recordings in `uploads/`. Git ignores both folders.
+- API keys and `.env` files are not committed.
+- Steady only records audio or video if you turn recording on.
+- The Live Companion can read your saved answers but cannot change them.
+- The Live Companion does not save audio.
+- The session summary you can download does not include audio or full answers.
 
-```mermaid
-flowchart LR
-    UI[Next.js practice workspace] --> API[Interview and review APIs]
-    API --> STORE[Local session store]
-    API --> RETRIEVAL[Question and knowledge retrieval]
-    API --> MODEL[Optional OpenAI feedback]
+## How it is built
 
-    AUDIO[Consented shared audio] --> RT[Realtime transcription]
-    RT --> DETECT[Question detector]
-    DETECT --> INDEX[Read-only Best Answer index]
-    STORE --> INDEX
-    INDEX --> MATCH[Grounded Top 3 matches]
-```
+![How Steady is built: the practice app and the Live Companion share one local store of answers](docs/images/steady-architecture.png)
 
-The core product remains useful without an API key: built-in questions, deterministic retrieval, local storage, and delivery review still work. OpenAI is optional for adaptive interviewing, transcript-aware feedback, and Realtime transcription.
+Both apps are written in TypeScript with Next.js. Answer search does not use an AI model. It compares words and topics, so it is fast and gives the same result every time.
 
-## Run locally
+You can use most of Steady without an OpenAI key. Practice, search and saving work without one. You need a key for AI follow-up questions and feedback. Live transcription also needs a key.
 
-Requirements: Node.js 20+ and a modern Chromium browser.
+## Run it
+
+You need Node.js 20 or later and Chrome or Edge.
 
 ```bash
 git clone https://github.com/YifeiC727/steady.git
@@ -107,13 +130,11 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3000`. Camera and microphone access work on localhost. Chrome provides the most complete browser speech support.
+Open http://localhost:3000. To use AI features, add your key to `OPENAI_API_KEY` in `.env.local`.
 
-`OPENAI_API_KEY` is optional for the main workspace. When absent, model-backed feedback is disabled and local functionality remains available.
+### Run the Live Companion with sample data
 
-## Run the companion with synthetic data
-
-The repository contains a deliberately fictional sample store. It does not include personal interview recordings, resumes, or real Best Answers.
+The sample data is made up. It contains no real answers or recordings.
 
 ```bash
 # from the repository root
@@ -124,16 +145,16 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3100`. Search and UI review work with the sample data. Live transcription additionally requires `OPENAI_API_KEY`.
+Open http://localhost:3100. Search works without a key. Live transcription needs `OPENAI_API_KEY`.
 
-## Validation
+## Tests
 
 ```bash
-# main application
+# main app
 npm run typecheck
 npm run build
 
-# live companion
+# Live Companion
 cd live-companion
 npm run typecheck
 npm test
@@ -141,33 +162,31 @@ npm run eval
 npm run build
 ```
 
-The companion tests exercise Best Answer resolution, data isolation, cache invalidation, API response boundaries, question segmentation, continuation merging, cancellation, reconnect behavior, and review-export privacy.
+The Live Companion has 81 tests. They cover answer search and question detection. They also check that the app reconnects after a dropped connection and that downloads leave out private content.
 
-## Current limitations
+## Limitations
 
-- The Live Companion Web MVP requires Teams in Chrome or Edge with explicit tab-audio sharing.
-- Manual end-to-end Teams acceptance remains part of the release checklist.
-- The constrained Quick Outline / Full Answer composer is not part of the current companion build.
-- Desktop Teams audio capture is deferred; the current reliable path is Teams on the web.
-- Retrieval quality depends on the candidate maintaining a reviewed Best Answer set.
+- Search is only as good as your saved answers. If you have not saved an answer for a topic, the app cannot find one.
 
-## Repository map
+## Next steps
+
+- Add short answer outlines built only from your saved answers.
+- Try embedding-based search if word-based search stops being accurate enough.
+- Record a short demo video.
+
+## Folders
 
 ```text
-app/                 practice, library, story, map, and case interfaces
-lib/                 interview logic, retrieval, storage, and coaching
-hooks/               speech, gaze, and Realtime browser integrations
-live-companion/      consent-first live retrieval application
-docs/                product and implementation specifications
+app/              pages of the practice app
+lib/              interview logic and answer search
+hooks/            browser code for speech and eye tracking
+live-companion/   the Live Companion app
+docs/             product spec and README images
 ```
 
-## Roadmap
+## About the screenshots
 
-- Complete manual Teams acceptance across supported browser/OS combinations.
-- Add source-constrained Quick Outline and Full Answer modes.
-- Evaluate embeddings only if the deterministic retrieval baseline misses the target.
-- Improve recovery telemetry for reconnects and interrupted sessions.
-- Package a short product walkthrough and reproducible benchmark report.
+All screenshots use made-up demo data: fictional companies, stories and answers.
 
 ## License
 
