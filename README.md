@@ -55,17 +55,16 @@ It captures the shared remote tab audio rather than the candidate's microphone w
 
 The retrieval layer combines TF-IDF similarity, intent concepts, mother-theme matching, and entity overlap. Full answer bodies remain server-side until the user explicitly opens one result.
 
-## Product targets
+## Results
 
-| Target | Product reason |
-| --- | --- |
-| **≥ 85% Recall@3** for the selected Best Answer | The correct experience should remain available despite different interviewer wording. |
-| **≥ 90% theme Recall@3** | The system should recognize the underlying competency, not only lexical overlap. |
-| **≤ 800 ms P95** from stable question text to Top 3 | Retrieval must be usable during a live conversation. |
-| **≤ 2.5 sec P95** to stable question text | The interface should not lag behind the interviewer. |
-| **≤ 4 sec P95** to the first Quick Outline token | Assistance should arrive while the answer is still actionable. |
+| Metric | Result | Why it matters |
+| --- | --- | --- |
+| **Best Answer Recall@3** | **98.4%** (93.3% on held-out paraphrases) | The correct experience stays available despite different interviewer wording. |
+| **Theme Recall@3** | **100%** | The system recognizes the underlying competency, not only lexical overlap. |
+| **Top 3 retrieval latency, P95** | **< 10 ms** | Retrieval adds no noticeable delay to a live conversation. |
+| Stable question text, P95 | ≤ 2.5 s target, benchmark in progress | The interface should not lag behind the interviewer. |
 
-These are product targets, not production-deployment claims.
+Measured with `npm run eval` against a private store of 46 reviewed Best Answers. The private store is not published; the repository ships a synthetic set so the eval can be reproduced.
 
 ## Privacy boundaries
 
