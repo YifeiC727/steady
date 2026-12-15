@@ -1,0 +1,58 @@
+{
+  "id": "sample-session",
+  "config": {
+    "role": "Product Manager",
+    "company": "Acme",
+    "resume": "",
+    "jobDescription": "",
+    "language": "English",
+    "promptMode": "none",
+    "duration": 15,
+    "saveRecording": false,
+    "showGazeDot": false,
+    "track": "behavioral",
+    "caseType": "mixed",
+    "coachingMode": "silent",
+    "shareScreen": false,
+    "voiceConversation": false
+  },
+  "questions": [
+    "Tell me about a conflict between stakeholders.",
+    "How do you understand customer needs?",
+    "Tell me about a deadline that was at risk."
+  ],
+  "answers": [
+    {
+      "question": "Tell me about a conflict between stakeholders.",
+      "createdAt": "2026-01-01T10:00:00.000Z",
+      "words": 48,
+      "durationSeconds": 35,
+      "wpm": 82,
+      "gazeScore": 0,
+      "gazeAwaySeconds": 0,
+      "transcript": "At Acme, support wanted a faster launch while engineering wanted another reliability cycle. I mapped both concerns to customer risk, proposed a staged rollout, and assigned explicit rollback criteria. The teams agreed because the decision made the trade-off and ownership visible."
+    },
+    {
+      "question": "How do you understand customer needs?",
+      "createdAt": "2026-01-01T10:05:00.000Z",
+      "words": 44,
+      "durationSeconds": 32,
+      "wpm": 83,
+      "gazeScore": 0,
+      "gazeAwaySeconds": 0,
+      "transcript": "I start with the decision we need to make, then combine interviews, observed behavior, support themes, and product data. I look for contradictions between what people say and do, write competing hypotheses, and test the cheapest assumption before committing to a solution."
+    },
+    {
+      "question": "Tell me about a deadline that was at risk.",
+      "createdAt": "2026-01-01T10:10:00.000Z",
+      "words": 45,
+      "durationSeconds": 34,
+      "wpm": 79,
+      "gazeScore": 0,
+      "gazeAwaySeconds": 0,
+      "transcript": "A partner dependency put our launch date at risk. I separated the critical path from optional scope, added a daily owner-based risk review, and negotiated a reversible fallback. We shipped the core workflow on time and restored the deferred integration in the next iteration."
+    }
+  ],
+  "createdAt": "2026-01-01T10:00:00.000Z",
+  "completedAt": "2026-01-01T10:15:00.000Z"
+}

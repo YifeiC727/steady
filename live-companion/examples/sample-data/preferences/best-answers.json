@@ -1,0 +1,5 @@
+{
+  "competency-17": { "sessionId": "sample-session", "createdAt": "2026-01-01T10:00:00.000Z" },
+  "competency-5": { "sessionId": "sample-session", "createdAt": "2026-01-01T10:05:00.000Z" },
+  "competency-10": { "sessionId": "sample-session", "createdAt": "2026-01-01T10:10:00.000Z" }
+}

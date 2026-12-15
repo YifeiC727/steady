@@ -1,63 +1,175 @@
 # Steady
 
-A privacy-minded AI mock-interview workspace for behavioral interviews and interactive product cases. It combines voice practice, answer review, a structured question bank, reusable story mapping, product-case coaching, and optional on-device delivery signals.
+**A privacy-minded interview practice workspace that helps people rehearse, retrieve, and improve answers without inventing their experience.**
 
-## Highlights
+Steady combines structured mock interviews, reusable story mapping, product-case practice, delivery signals, and a consent-first live companion. The product is built around a simple constraint: AI may help organize and retrieve what the candidate already knows, but it should not fabricate evidence, silently rewrite history, or turn private practice data into a public dataset.
 
-- **Behavioral practice:** record one answer or run a full mock interview with adaptive follow-ups.
-- **Product-case interviewer:** practice design, root-cause, metrics, strategy, launch, prioritization, estimation, technical, and model-evaluation cases without replacing the original case halfway through.
-- **Question Bank:** keep multiple attempts, explicitly choose a Best Answer, favorite questions, and request fact-preserving AI review.
-- **Question Map:** see how 77 canonical behavioral questions roll up into reusable mother-question themes and how each variant changes the emphasis.
-- **Story Bank:** connect one experience to multiple competencies instead of memorizing a separate story for every question.
-- **Delivery coaching:** review ASR transcripts, recording playback, WPM, and optional on-device gaze patterns.
-- **Private local storage:** recordings, transcripts, resumes, and personal story definitions remain outside Git by default.
+[Run locally](#run-locally) · [Try the Live Companion](#live-mock-companion) · [Read the product spec](docs/teams-mock-copilot-prd.md)
 
-The Product Case track keeps one main case prompt fixed for the entire interview. Clarification answers, restrained interviewer acknowledgements, and follow-up probes are conversation turns around that prompt—not replacement case questions.
+## What Steady does
 
-With Continuous Voice Conversation enabled, the browser reads the case aloud, listens for the candidate's answer, submits after a short pause, speaks the interviewer's next turn, and resumes listening. This is hands-free turn-taking built on browser speech APIs; it is not simultaneous full-duplex audio or barge-in.
+### Practice
 
-## Product case mode
+- Run a full behavioral mock or record one answer at a time.
+- Keep multiple attempts and explicitly choose a Best Answer.
+- Receive adaptive follow-ups grounded in the current question, prior answers, resume, and role context.
+- Repair obvious ASR errors without silently strengthening or rewriting factual claims.
 
-Product case practice supports product design, root-cause analysis, product success, product strategy, product launch, prioritization and metric trade-offs, estimation, technical product sense, and model/product evaluation. A local retrieval layer selects relevant guidance for the current case and answer; the interviewer then asks one adaptive follow-up.
+### Organize
 
-- `POST /api/knowledge` exposes the knowledge base separately from the interview session API.
-- Typed working notes are included in feedback and the final report.
-- Optional screen sharing samples a low-resolution frame about every 12 seconds while an answer is active and captures a final frame on submission. The model can use it to understand visible notes, but raw images are not written to session storage.
-- Coaching can remain silent until the report, appear after each answer, or show a lightweight live structure plus checkpoint feedback.
-- Real Interviewer mode responds to clarifying questions and requests for confirmation with restrained, neutral guidance; it does not expose the framework or score until the final report.
-- Both total case time and current-answer time are tracked.
+- Map canonical interview questions into reusable mother-question themes.
+- Connect one experience to multiple competencies in the Story Bank.
+- Preserve the difference between a raw transcript, a repaired transcript, and a reviewed answer.
+
+### Explore product cases
+
+- Practice product design, root-cause analysis, metrics, strategy, launch, prioritization, estimation, technical product sense, and model evaluation.
+- Keep one case prompt fixed while the interviewer asks follow-ups around it.
+- Include working notes in the final review without treating them as hidden ground truth.
+
+### Review delivery
+
+- Inspect transcript, pacing, WPM, and optional gaze patterns.
+- Compute gaze landmarks in the browser and send only aggregate coaching signals to the server.
+- Treat delivery labels as explainable coaching cues—not claims about intent, honesty, or cheating.
 
 ## Live Mock Companion
 
-[`live-companion/`](live-companion/) is a separate Next.js app for **consented** live mock interviews (e.g. Teams on the web). It transcribes the interviewer through the OpenAI Realtime API, detects questions, and retrieves your top 3 Best Answers from Steady's `data/` directory, which it only reads. It ships with Vitest tests and an offline retrieval eval (Recall@3, latency, held-out set). See its [README](live-companion/README.md).
+The [`live-companion/`](live-companion/) app supports **consented mock interviews** in Teams on the web:
+
+```text
+shared interviewer audio
+          ↓
+transcription-only Realtime session
+          ↓
+question boundary detection
+          ↓
+read-only Best Answer index
+          ↓
+Top 3 grounded matches + source previews
+          ↓
+manual review / downloadable session summary
+```
+
+It captures the shared remote tab audio rather than the candidate's microphone when headphones are used. A manual question field and **Search now** action remain available when automatic segmentation is wrong.
+
+The retrieval layer combines TF-IDF similarity, intent concepts, mother-theme matching, and entity overlap. Full answer bodies remain server-side until the user explicitly opens one result.
+
+## Product targets
+
+| Target | Product reason |
+| --- | --- |
+| **≥ 85% Recall@3** for the selected Best Answer | The correct experience should remain available despite different interviewer wording. |
+| **≥ 90% theme Recall@3** | The system should recognize the underlying competency, not only lexical overlap. |
+| **≤ 800 ms P95** from stable question text to Top 3 | Retrieval must be usable during a live conversation. |
+| **≤ 2.5 sec P95** to stable question text | The interface should not lag behind the interviewer. |
+| **≤ 4 sec P95** to the first Quick Outline token | Assistance should arrive while the answer is still actionable. |
+
+These are product targets, not production-deployment claims.
+
+## Privacy boundaries
+
+- Practice sessions live in `data/`; recordings live in `uploads/`. Both are ignored by Git.
+- Environment files and API keys are excluded from version control.
+- Audio/video recording is opt-in rather than implicit.
+- The Live Companion reads the Best Answer store but never writes to it.
+- Raw shared audio is streamed for transcription and is not saved by the companion.
+- Review exports omit audio and full Best Answer bodies.
+- API logs must not contain Realtime tokens, full answers, or audio content.
+- Screen sharing is optional; sampled frames are used for the active response and are not written to session storage.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[Next.js practice workspace] --> API[Interview and review APIs]
+    API --> STORE[Local session store]
+    API --> RETRIEVAL[Question and knowledge retrieval]
+    API --> MODEL[Optional OpenAI feedback]
+
+    AUDIO[Consented shared audio] --> RT[Realtime transcription]
+    RT --> DETECT[Question detector]
+    DETECT --> INDEX[Read-only Best Answer index]
+    STORE --> INDEX
+    INDEX --> MATCH[Grounded Top 3 matches]
+```
+
+The core product remains useful without an API key: built-in questions, deterministic retrieval, local storage, and delivery review still work. OpenAI is optional for adaptive interviewing, transcript-aware feedback, and Realtime transcription.
 
 ## Run locally
 
+Requirements: Node.js 20+ and a modern Chromium browser.
+
 ```bash
+git clone https://github.com/YifeiC727/steady.git
+cd steady
 npm install
 cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3000`. Camera and microphone access work on localhost in modern browsers. Chrome provides the best speech-recognition support.
+Open `http://localhost:3000`. Camera and microphone access work on localhost. Chrome provides the most complete browser speech support.
 
-Your first practice session creates local `data/` and `uploads/` content. Those directories are ignored by Git. To customize the Story Bank, create `data/profile/stories.json` using the schema in `lib/story-bank.ts`; the repository falls back to anonymous examples when a private profile is absent.
+`OPENAI_API_KEY` is optional for the main workspace. When absent, model-backed feedback is disabled and local functionality remains available.
 
-An OpenAI key is optional. Without one, Steady uses built-in questions, retrieval, and deterministic coaching. With `OPENAI_API_KEY` configured, questions and case feedback adapt to the resume, job description, answer history, retrieved knowledge, notes, and—when explicitly shared—the current screen frame.
+## Run the companion with synthetic data
 
-The current model provider is the OpenAI Responses API. `OPENAI_MODEL` controls text interviewing and feedback; `OPENAI_VISION_MODEL` controls screen-note understanding. Both default to `gpt-4.1-mini` when an API key is present.
+The repository contains a deliberately fictional sample store. It does not include personal interview recordings, resumes, or real Best Answers.
 
-## Privacy model
+```bash
+# from the repository root
+cp -R live-companion/examples/sample-data data
+cd live-companion
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-- Face landmarks and gaze direction are computed in the browser with MediaPipe.
-- The server receives aggregate gaze metrics, not facial landmarks.
-- Audio/video is recorded only when the setup toggle is enabled.
-- Saved recordings live in `uploads/`; session JSON lives in `data/`.
-- Playback is collapsed by default and never starts automatically.
-- `.env*.local`, `data/`, and `uploads/` are excluded from version control. Do not remove those ignore rules in a public fork.
+Open `http://localhost:3100`. Search and UI review work with the sample data. Live transcription additionally requires `OPENAI_API_KEY`.
 
-## Gaze interpretation
+## Validation
 
-Steady first samples the candidate's neutral gaze to create a per-session baseline. During each answer it groups directional samples into meaningful look-away episodes and evaluates dwell duration, repeated direction, horizontal switching, and return-to-center behavior. The report distinguishes steady gaze, natural recall, sustained look-away, possible reading patterns, and insufficient evidence. Every classification includes confidence and the underlying measurements.
+```bash
+# main application
+npm run typecheck
+npm run build
 
-These labels are coaching signals, not claims about intent, deception, or cheating. A VLM is intentionally not required: landmarks plus temporal features are faster, more private, and easier to explain. Speech/gaze fusion and voluntary VLM analysis can be added later as separate, consent-based layers.
+# live companion
+cd live-companion
+npm run typecheck
+npm test
+npm run eval
+npm run build
+```
+
+The companion tests exercise Best Answer resolution, data isolation, cache invalidation, API response boundaries, question segmentation, continuation merging, cancellation, reconnect behavior, and review-export privacy.
+
+## Current limitations
+
+- The Live Companion Web MVP requires Teams in Chrome or Edge with explicit tab-audio sharing.
+- Manual end-to-end Teams acceptance remains part of the release checklist.
+- The constrained Quick Outline / Full Answer composer is not part of the current companion build.
+- Desktop Teams audio capture is deferred; the current reliable path is Teams on the web.
+- Retrieval quality depends on the candidate maintaining a reviewed Best Answer set.
+
+## Repository map
+
+```text
+app/                 practice, library, story, map, and case interfaces
+lib/                 interview logic, retrieval, storage, and coaching
+hooks/               speech, gaze, and Realtime browser integrations
+live-companion/      consent-first live retrieval application
+docs/                product and implementation specifications
+```
+
+## Roadmap
+
+- Complete manual Teams acceptance across supported browser/OS combinations.
+- Add source-constrained Quick Outline and Full Answer modes.
+- Evaluate embeddings only if the deterministic retrieval baseline misses the target.
+- Improve recovery telemetry for reconnects and interrupted sessions.
+- Package a short product walkthrough and reproducible benchmark report.
+
+## License
+
+[MIT](LICENSE)
